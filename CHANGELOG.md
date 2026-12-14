@@ -2,7 +2,7 @@
 
 All notable changes to lht. Versions follow [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 3.1.0 — 2026-12-14
 
 ### Added
 
