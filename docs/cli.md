@@ -93,6 +93,16 @@ options:
   -h, --help       show this help message and exit
 ```
 
+## `lht mark-deleted`
+
+Sets `ISDELETED` on rows of a synced table whose record Salesforce no longer returns, such as hard-deleted or purged records, which an incremental sync can't see. One Bulk API query of every Id on the object; nothing is written to Salesforce.
+
+```bash
+lht mark-deleted --sobject Contact --table CONTACT --schema RAW --dry-run
+```
+
+If more than `--max-fraction` of the live rows (default 0.05) have no match, nothing is marked.
+
 ## `lht sync`
 
 ```text

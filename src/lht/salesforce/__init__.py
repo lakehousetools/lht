@@ -17,6 +17,7 @@ _EXPORTS = {
     'create': 'sobject_create',
     'sync_sobject_intelligent': 'intelligent_sync',
     'IntelligentSync': 'intelligent_sync',
+    'mark_deleted': 'deletes',
     'create_batch_query': 'query_bapi20',
     'query_status': 'query_bapi20',
     'delete_query': 'query_bapi20',

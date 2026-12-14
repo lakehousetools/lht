@@ -53,6 +53,7 @@ Only these public entry points exist; don't invent others:
 - `lht.salesforce.intelligent_sync.sync_sobject_intelligent(session, access_info, sobject, schema, table, match_field='ID', use_stage=False, stage_name=None, force_full_sync=False, force_bulk_api=False, existing_job_id=None, delete_job=True, where_clause=None)`
 - `lht.salesforce.intelligent_sync.IntelligentSync(session, access_info).sync_sobject(...)`
 - `lht.salesforce.retl.upsert(session, access_info, sobject, query, field, batch_size=25000, clear_nulls=False, log_schema='LOGS')`, plus `update(..., query, clear_nulls=False, log_schema='LOGS')`, `insert(..., query, log_schema='LOGS')` and `delete(..., query, field=None, log_schema='LOGS')` (`field` unused; Bulk API 2.0 deletes by `Id`). `log_schema` places `RETL_HISTORY`, the job history written on every run; qualify it on Unity Catalog.
+- `lht.salesforce.deletes.mark_deleted(session, access_info, sobject, schema, table, database=None, max_fraction=0.05, dry_run=False)` — CLI `lht mark-deleted`; sets `ISDELETED` on synced rows Salesforce no longer returns. Snowflake only.
 - `lht.salesforce.merge.merge(session, access_info, sobject, query, dry_run=False)`
 - `lht.salesforce.jobs.list_bulk_api_jobs / get_bulk_api_job / delete_bulk_api_job / get_ingest_job_results`
 - `lht.user.auth.create_session(credentials=None, connection_name=None)`

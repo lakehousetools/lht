@@ -22,7 +22,7 @@ Very little. A Bulk API 2.0 query job costs a handful of API calls however many 
 
 ### How are deleted records handled?
 
-Syncs use `queryAll`, so records deleted in Salesforce arrive with `ISDELETED = TRUE` while they're in the Recycle Bin. Records that are hard-deleted or purged between syncs aren't seen by an incremental sync; run `--force-full-sync` periodically if you need them removed.
+Syncs use `queryAll`, so records deleted in Salesforce arrive with `ISDELETED = TRUE` while they're in the Recycle Bin. Records that are hard-deleted or purged between syncs aren't seen by an incremental sync; run `lht mark-deleted --sobject OBJ --table TABLE` to set `ISDELETED` on them.
 
 ### Which fields are synced?
 
