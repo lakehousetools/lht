@@ -2,6 +2,12 @@
 
 All notable changes to lht. Versions follow [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- **`lht mark-deleted`** sets `IsDeleted` on synced rows whose record Salesforce no longer returns. Records that are hard-deleted or purged between syncs leave nothing for an incremental sync to read.
+
 ## 3.0.1 — 2026-11-06
 
 ### Fixed

@@ -18,13 +18,14 @@ from lht.util.sql import identifier
 logger = logging.getLogger(__name__)
 
 
-def create_batch_query(access_info, query):
+def create_batch_query(access_info, query, operation='queryAll'):
 	"""Creates a batch query job in Salesforce using the Bulk Query API.
 
 	Args:
 		access_info (dict): Dictionary containing Salesforce access details, including
 			'access_token' (str) and 'instance_url' (str).
 		query (str): SOQL query to execute (e.g., 'SELECT Id, Name FROM Account').
+		operation (str): 'queryAll' (default) includes deleted records; 'query' does not.
 
 	Returns:
 		dict: JSON response from Salesforce containing job details (e.g., job ID).
@@ -38,7 +39,7 @@ def create_batch_query(access_info, query):
 			"Content-Type": "application/json"
 	}
 	body = {
-			"operation": "queryAll",
+			"operation": operation,
 			"query": query
 			}
 	url = access_info['instance_url']+"/services/data/v58.0/jobs/query"

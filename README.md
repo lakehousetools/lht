@@ -175,6 +175,7 @@ More in [docs/python-api.md](docs/python-api.md) and [examples/](examples/).
 | `lht create-connection --snowflake \| --salesforce` | Save a connection interactively |
 | `lht list-connections` / `edit-connection` / `set-primary NAME` / `connect NAME` | Manage and test connections |
 | `lht sync --sobject OBJ --table TABLE [--schema --database --where --force-full-sync --use-stage --stage-name]` | Salesforce → Snowflake |
+| `lht mark-deleted --sobject OBJ --table TABLE [--schema --database --dry-run --max-fraction]` | Mark synced rows Salesforce no longer has |
 | `lht retl {upsert,insert,update,delete} --sobject OBJ (--sql SQL \| --sql-file FILE) [--match-field --batch-size --clear-nulls --log-results]` | Warehouse → Salesforce |
 | `lht merge --sobject {Account,Contact,Lead} (--sql \| --sql-file) [--dry-run]` | Merge duplicate records in Salesforce |
 | `lht list-jobs` / `show-job ID` / `get-job-results ID` / `delete-job ID` | Bulk API 2.0 job management |
@@ -188,7 +189,7 @@ Every command accepts `--snowflake NAME` / `--salesforce NAME` to override the p
 3. Result batches load into a temporary table and are `MERGE`d into the target on `ID`.
 4. The Bulk API job is deleted afterwards unless you pass `--no-delete-job`.
 
-Queries use `queryAll`, so records deleted in Salesforce arrive with `IsDeleted = true` while they're in the Recycle Bin. Records that are hard-deleted or purged before the next sync aren't seen; run `--force-full-sync` periodically if that matters to you.
+Queries use `queryAll`, so records deleted in Salesforce arrive with `IsDeleted = true` while they're in the Recycle Bin. Records that are hard-deleted or purged before the next sync aren't seen; run `lht mark-deleted` to set `IsDeleted` on them.
 
 ## How lht compares
 

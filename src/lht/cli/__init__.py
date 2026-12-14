@@ -31,6 +31,7 @@ Examples:
   lht edit-connection                  Edit an existing connection
   lht set-primary CONNECTION           Set a connection as primary
   lht sync --sobject Account --table ACCOUNT  Sync Salesforce Account to Snowflake
+  lht mark-deleted --sobject Contact --table CONTACT     Mark rows Salesforce no longer has
   lht retl upsert --sobject Account --match-field External_Id__c --sql "SELECT ..."  Push warehouse query results into Salesforce
   lht retl upsert --databricks --sobject Account --match-field External_Id__c --sql "SELECT ..."  ... from Databricks instead
   lht merge --sobject Account --sql-file pairs.sql --dry-run                       Merge Salesforce records (MasterId, LoserId)
@@ -185,6 +186,23 @@ Examples:
     )
 
     # retl command
+    deleted_parser = subparsers.add_parser(
+        'mark-deleted',
+        help='Mark synced rows that Salesforce no longer has',
+        description='Compare a synced table with every Id the object holds, and set IsDeleted on '
+                    'rows with no match (records hard-deleted or purged between syncs). '
+                    'Writes nothing to Salesforce.'
+    )
+    deleted_parser.add_argument('--sobject', required=True, help='Salesforce object name')
+    deleted_parser.add_argument('--table', required=True, help='Snowflake table name')
+    deleted_parser.add_argument('--schema', help='Snowflake schema')
+    deleted_parser.add_argument('--database', help='Snowflake database')
+    deleted_parser.add_argument('--snowflake', metavar='NAME', help='Snowflake connection name')
+    deleted_parser.add_argument('--salesforce', metavar='NAME', help='Salesforce connection name')
+    deleted_parser.add_argument('--max-fraction', type=float, default=0.05,
+                                help='Mark nothing if more than this share of live rows is missing (default 0.05)')
+    deleted_parser.add_argument('--dry-run', action='store_true', help='Count the rows without marking them')
+
     retl_parser = subparsers.add_parser(
         'retl',
         help='Reverse ETL: push data from Snowflake or Databricks into Salesforce using Bulk API ingest',
@@ -461,6 +479,18 @@ def main(args: Optional[List[str]] = None) -> int:
             existing_job_id=parsed_args.existing_job_id,
             delete_job=not parsed_args.no_delete_job,
             where_clause=parsed_args.where
+        )
+    elif parsed_args.command == 'mark-deleted':
+        from lht.cli.commands.mark_deleted import mark_deleted
+        return mark_deleted(
+            sobject=parsed_args.sobject,
+            table=parsed_args.table,
+            schema=parsed_args.schema,
+            database=parsed_args.database,
+            snowflake_connection=parsed_args.snowflake,
+            salesforce_connection=parsed_args.salesforce,
+            max_fraction=parsed_args.max_fraction,
+            dry_run=parsed_args.dry_run
         )
     elif parsed_args.command == 'list-jobs':
         from lht.cli.commands.list_jobs import list_jobs
